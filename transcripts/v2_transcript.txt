@@ -1,0 +1,65 @@
+=== Version 2 Transcript (1s per line) ===
+
+--- Terminal 1 | Server ($ ./server) ---
+READY pid=472
+A: PRINTING 1
+B: PRINTING 2
+B: DONE 2
+A: DONE 1
+B: PRINTING 3
+A: PRINTING 4
+B: DONE 3
+B: PRINTING 5
+A: DONE 4
+A: PRINTING 6
+B: DONE 5
+B: PRINTING 7
+A: DONE 6
+A: PRINTING 8
+B: DONE 7
+B: PRINTING 9
+A: DONE 8
+A: PRINTING 10
+B: DONE 9
+B: PRINTING 11
+A: DONE 10
+A: PRINTING 12
+B: DONE 11
+A: DONE 12
+
+--- Terminal 2 | Client and shell ---
+# Part 1: 30-line job followed by 1-line job
+$ ./client submit long.txt
+ACCEPTED 1
+$ ./client submit short.txt
+ACCEPTED 2
+# After DONE 2:
+$ cmp short.txt output/job_2.txt && echo MATCH
+MATCH
+# After DONE 1:
+$ cmp long.txt output/job_1.txt && echo MATCH
+MATCH
+
+# Part 2: Ten more jobs
+$ for i in $(seq 1 10); do ./client submit short.txt; done
+ACCEPTED 3
+ACCEPTED 4
+ACCEPTED 5
+ACCEPTED 6
+ACCEPTED 7
+ACCEPTED 8
+ACCEPTED 9
+ACCEPTED 10
+ACCEPTED 11
+ACCEPTED 12
+$ for id in $(seq 3 12); do cmp short.txt "output/job_$id.txt" || break; echo "MATCH $id"; done
+MATCH 3
+MATCH 4
+MATCH 5
+MATCH 6
+MATCH 7
+MATCH 8
+MATCH 9
+MATCH 10
+MATCH 11
+MATCH 12

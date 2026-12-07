@@ -1,0 +1,15 @@
+# Compiled Linux binaries
+v1/server
+v1/client
+v2/server
+v2/client
+v3/server
+v3/client
+
+# Generated print outputs and logs
+output/
+v1/output/
+v2/output/
+v3/output/
+*.log
+*.o

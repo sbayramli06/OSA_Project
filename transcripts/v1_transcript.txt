@@ -1,0 +1,17 @@
+=== Version 1 Transcript (1s per line) ===
+
+--- Terminal 1 | Server ($ ./server) ---
+READY pid=426
+PRINTING 1
+  Copied line 1
+  Copied line 2
+  Copied line 3
+DONE 1
+
+--- Terminal 2 | Client and shell ---
+$ ./client submit notes.txt
+ACCEPTED 1
+$ cmp notes.txt output/job_1.txt && echo MATCH
+MATCH
+$ ./client submit missing.txt
+REJECTED

@@ -1,0 +1,30 @@
+=== Version 3 Transcript (1s per line) ===
+
+--- Terminal 1 | Server ($ ./server) ---
+READY pid=893
+A: PRINTING 1
+B: PRINTING 2
+A: DONE 1
+B: DONE 2
+
+--- Terminal 2 | Client and shell ---
+$ ./client submit long.txt
+ACCEPTED 1
+$ ./client submit long.txt
+ACCEPTED 2
+$ ./client submit draft.txt
+ACCEPTED 3
+$ ./client status 3
+QUEUED
+$ ./client cancel 893 3
+CANCELLED
+$ ./client cancel 893 1
+TOO_LATE
+$ ./client status 3
+CANCELLED
+$ cmp long.txt output/job_1.txt && echo MATCH
+MATCH
+$ cmp long.txt output/job_2.txt && echo MATCH
+MATCH
+$ test ! -e output/job_3.txt && echo "No printed copy"
+No printed copy
